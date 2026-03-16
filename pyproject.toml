@@ -1,0 +1,112 @@
+[build-system]
+requires = ["uv_build>=0.10.8,<0.11.0"]
+build-backend = "uv_build"
+
+[project]
+name = "cookiecutter-python-flask-app-demo"
+version = "2026.1.0"
+description = "Demo of https://github.com/sgraaf/cookiecutter-python-flask-app."
+authors = [{name = "Steven van de Graaf", email = "steven@vandegraaf.xyz"}]
+readme = "README.md"
+license = {file = "LICENSE"}
+keywords = [
+    "flask",
+    "sqlalchemy",
+    "webapp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+requires-python = ">=3.11, <4"
+dependencies = [
+    "email_validator",
+    "flask",
+    "flask-alembic",
+    "flask-login",
+    "flask-mail",
+    "flask-sqlalchemy-lite",
+    "flask-wtf",
+    "inflect",
+    "pyjwt",
+    "pyotp",
+    "qrcode",
+    "werkzeug",
+]
+
+[dependency-groups]
+tests = [
+    "pytest",
+    "pytest-cov",
+]
+typing = [
+    "mypy",
+    "pyrefly",
+    "ty",
+]
+dev = [
+    { include-group = "tests" },
+    { include-group = "typing" },
+    "prek",
+]
+
+[project.urls]
+Changelog = "https://github.com/sgraaf/cookiecutter-python-flask-app-demo/blob/main/CHANGELOG.md"
+"Source Code" = "https://github.com/sgraaf/cookiecutter-python-flask-app-demo"
+"Issue Tracker" = "https://github.com/sgraaf/cookiecutter-python-flask-app-demo/issues"
+
+[tool.uv.build-backend]
+module-name = "cookiecutter_python_flask_app_demo"
+module-root = ""
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812",  # missing-trailing-comma (flake8-commas), handled by the formatter
+    "D102",  # undocumented-public-method (pydocstyle)
+    "D105",  # undocumented-magic-method (pydocstyle)
+    "D107",  # undocumented-public-init (pydocstyle)
+    "E501",  # line-too-long (pycodestyle), handled by the formatter
+    "PLC2401",  # non-ascii-name (Pylint)
+    "S101",   # assert (flake8-bandit)
+    "SLF001",  # private-member-access (flake8-self)
+]
+pydocstyle.convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = [
+    "F401",  # unused-import (Pyflakes)
+]
+"tests/conftest.py" = [
+    "ARG001",  # unused-function-argument (flake8-unused-arguments)
+    "D",  # pydocstyle
+    "PLC0415",  # import-outside-top-level (Pylint)
+    "S106",  # possible-hardcoded-password-assigned (flake8-bandit)
+]
+"tests/**/test_*.py" = [
+    "ARG002",  # unused-method-argument (flake8-unused-arguments)
+    "D",  # pydocstyle
+    "PLC0415",  # import-outside-top-level (Pylint)
+    "PLR2004",  # magic-value-comparison (Pylint)
+    "S101",  # assert (flake8-bandit)
+    "S105",  # possible-hardcoded-password-assigned (flake8-bandit)
+    "S106",  # possible-hardcoded-password-assigned (flake8-bandit)
+    "SIM300",  # yoda-conditions (flake8-simplify)
+]
+
+[tool.mypy]
+python_version = "3.11"
+
+[tool.pytest]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Slow running tests",
+]

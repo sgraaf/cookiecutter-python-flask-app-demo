@@ -1,0 +1,23 @@
+{
+    "_checkout": null,
+    "_copy_without_render": [
+        "*.html",
+        "*.txt"
+    ],
+    "_output_dir": "/Users/sgraaf/Git",
+    "_repo_dir": "cookiecutter-python-flask-app",
+    "_template": "cookiecutter-python-flask-app",
+    "author": "Steven van de Graaf",
+    "copyright_year": "2026",
+    "development_status": "Development Status :: 4 - Beta",
+    "email": "steven@vandegraaf.xyz",
+    "friendly_name": "cookiecutter-python-flask-app-demo",
+    "github_username": "sgraaf",
+    "init_git": false,
+    "license": "mit",
+    "min_python_version": "3.11",
+    "package_name": "cookiecutter_python_flask_app_demo",
+    "project_name": "cookiecutter-python-flask-app-demo",
+    "short_description": "Demo of https://github.com/sgraaf/cookiecutter-python-flask-app.",
+    "version": "2026.1.0"
+}
